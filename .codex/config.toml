@@ -1,0 +1,5 @@
+# Project-level Codex defaults.
+# The AI development team and file ownership rules are defined in ../AGENTS.md.
+model = "gpt-5.4-mini"
+sandbox_mode = "workspace-write"
+approval_policy = "on-request"

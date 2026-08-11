@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>오늘의 한 잔</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="오늘의 한 잔 홈">
+          <span class="brand-mark" aria-hidden="true">☕</span>
+          <span>오늘의 한 잔</span>
+        </a>
+        <button class="icon-button" id="resetButton" type="button" aria-label="기록 전체 초기화" title="기록 전체 초기화">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg>
+        </button>
+      </header>
+
+      <section class="hero" aria-labelledby="pageTitle">
+        <p class="eyebrow" id="monthLabel">이번 달의 기록</p>
+        <h1 id="pageTitle">오늘 마신 한 잔,<br /><em>가볍게</em> 남겨볼까요?</h1>
+        <p>프랜차이즈별로 모아 보고, 이번 달의 커피 습관을 확인해요.</p>
+        <button class="record-button" id="openModal" type="button">
+          <span class="plus">+</span> 음료 기록하기
+        </button>
+      </section>
+
+      <section class="summary" aria-label="이번 달 요약">
+        <article>
+          <span class="summary-label">마신 횟수</span>
+          <strong id="totalCount">0</strong><span class="unit">잔</span>
+        </article>
+        <div class="summary-divider"></div>
+        <article>
+          <span class="summary-label">음료 지출</span>
+          <strong id="totalCost">0</strong><span class="unit">원</span>
+        </article>
+      </section>
+
+      <section class="records" aria-labelledby="recordsTitle">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">MY DRINK LOG</p>
+            <h2 id="recordsTitle">음료 기록</h2>
+          </div>
+          <span class="record-count" id="recordTypes">0가지 음료</span>
+        </div>
+        <div id="recordsList"></div>
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">✦</div>
+          <h3>아직 기록한 음료가 없어요</h3>
+          <p>첫 번째 한 잔을 기록해 보세요.</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="drinkModal" aria-labelledby="modalTitle">
+      <form id="drinkForm">
+        <div class="modal-heading">
+          <div>
+            <p class="eyebrow">NEW DRINK</p>
+            <h2 id="modalTitle">음료 기록하기</h2>
+          </div>
+          <button class="close-button" id="closeModal" type="button" aria-label="닫기">×</button>
+        </div>
+        <label>프랜차이즈 카페명
+          <input name="franchise" required maxlength="30" placeholder="예: 스타벅스" autocomplete="organization" />
+        </label>
+        <label>점포 위치
+          <input name="location" required maxlength="40" placeholder="예: 강남역점" />
+        </label>
+        <label>음료 이름
+          <input name="drink" required maxlength="40" placeholder="예: 아이스 아메리카노" />
+        </label>
+        <label>가격
+          <div class="price-field"><input name="price" required inputmode="numeric" pattern="[0-9,]+" placeholder="예: 4,500" /><span>원</span></div>
+        </label>
+        <p class="form-note">같은 프랜차이즈의 같은 음료는 자동으로 하나로 합쳐져요.</p>
+        <button class="save-button" type="submit">기록 완료</button>
+      </form>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
